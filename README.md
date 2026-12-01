@@ -1,4 +1,4 @@
-# Bank Marketing Intelligence & Customer Conversion Platform
+﻿# Bank Marketing Intelligence & Customer Conversion Platform
 
 End-to-end data science project on the **real UCI Bank Marketing dataset** (45,211 phone-campaign contacts of a Portuguese bank). It predicts which customers are likely to subscribe to a term deposit so campaigns can prioritise who to call.
 
@@ -99,7 +99,12 @@ Returns `prediction`, `prediction_label`, `subscription_probability`, `decision_
 See **DEPLOY.md** for free hosting (Render for the API, Streamlit Community Cloud for the dashboard).
 
 ## Screenshots
-Run the dashboard and save screenshots of the four pages into `docs/screenshots/`, then link them here.
+![Executive Overview](reports/screenshots/1_executive_overview.png)
+![Overview charts](reports/screenshots/1b_overview_charts.png)
+![Customer Analytics](reports/screenshots/2_customer_analytics_a.png)
+![Customer Analytics - segments](reports/screenshots/2_customer_analytics_b.png)
+![Model Performance](reports/screenshots/3_model_performance.png)
 
 ## Data & license
 Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306 (CC BY 4.0).
+
