@@ -1,0 +1,5 @@
+previous_campaign_outcome,customers,subscriptions,subscription_rate_pct
+success,1511,978.0,64.73
+other,1840,307.0,16.68
+failure,4901,618.0,12.61
+unknown,36959,3386.0,9.16

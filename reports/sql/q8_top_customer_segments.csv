@@ -1,0 +1,11 @@
+job,age_group,housing_loan,customers,subscriptions,subscription_rate_pct,lift_vs_overall
+retired,65+,no,662,284.0,42.9,3.67
+student,25-34,no,378,119.0,31.48,2.69
+management,25-34,no,1518,312.0,20.55,1.76
+management,55-64,no,604,122.0,20.2,1.73
+admin.,25-34,no,636,121.0,19.03,1.63
+retired,55-64,no,887,160.0,18.04,1.54
+services,25-34,no,457,79.0,17.29,1.48
+management,35-44,no,1481,245.0,16.54,1.41
+admin.,45-54,no,528,87.0,16.48,1.41
+management,45-54,no,1122,172.0,15.33,1.31

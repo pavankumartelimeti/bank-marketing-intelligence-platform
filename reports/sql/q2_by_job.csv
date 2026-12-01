@@ -1,0 +1,13 @@
+job,customers,subscriptions,subscription_rate_pct
+student,938,269.0,28.68
+retired,2264,516.0,22.79
+unemployed,1303,202.0,15.5
+management,9458,1301.0,13.76
+admin.,5171,631.0,12.2
+self-employed,1579,187.0,11.84
+unknown,288,34.0,11.81
+technician,7597,840.0,11.06
+services,4154,369.0,8.88
+housemaid,1240,109.0,8.79
+entrepreneur,1487,123.0,8.27
+blue-collar,9732,708.0,7.27

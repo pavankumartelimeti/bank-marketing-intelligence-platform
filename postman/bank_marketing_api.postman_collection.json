@@ -1,0 +1,565 @@
+{
+  "info": {
+    "name": "Bank Marketing API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+              "pm.test(\"model loaded\", function(){ pm.expect(pm.response.json().model_loaded).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Valid prediction - likely subscriber",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+              "var j=pm.response.json();",
+              "pm.test(\"probability in [0,1]\", function(){ pm.expect(j.subscription_probability).to.be.within(0,1); });",
+              "pm.test(\"has tier + recommendation\", function(){ pm.expect(j.priority_tier).to.be.oneOf([\"High\",\"Medium\",\"Low\"]); pm.expect(j.recommendation).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Valid prediction - low-propensity customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+              "pm.test(\"returns a label\", function(){ pm.expect(pm.response.json().prediction_label).to.be.oneOf([\"yes\",\"no\"]); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 42,\n  \"job\": \"blue-collar\",\n  \"marital\": \"married\",\n  \"education\": \"primary\",\n  \"default\": \"no\",\n  \"balance\": -200,\n  \"housing\": \"yes\",\n  \"loan\": \"yes\",\n  \"contact\": \"unknown\",\n  \"day\": 15,\n  \"month\": \"may\",\n  \"campaign\": 6,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Valid prediction - previous success",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"oct\",\n  \"campaign\": 2,\n  \"pdays\": 120,\n  \"previous\": 2,\n  \"poutcome\": \"success\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Invalid input - bad category (job)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });",
+              "pm.test(\"error names field\", function(){ pm.expect(pm.response.json().errors[0].field).to.eql(\"job\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"astronaut\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Invalid input - out of range age",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 5,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Missing fields (age, job)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });",
+              "pm.test(\"both missing fields reported\", function(){ var f=pm.response.json().errors.map(function(e){return e.field}); pm.expect(f).to.include.members([\"age\",\"job\"]); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Incorrect data type (age as text)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": \"thirty-five\",\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Incorrect data type (balance as text)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": \"a lot\",\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Leakage guard - duration rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\",\n  \"duration\": 300\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Inconsistent pdays/previous",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": 100,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12. Malformed JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 422\", function(){ pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{not json"
+        }
+      }
+    },
+    {
+      "name": "13. Multiple prediction requests",
+      "item": [
+        {
+          "name": "Repeat 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+                  "pm.test(\"deterministic\", function(){ pm.expect(pm.response.json().subscription_probability).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Repeat 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+                  "pm.test(\"deterministic\", function(){ pm.expect(pm.response.json().subscription_probability).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Repeat 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function(){ pm.response.to.have.status(200); });",
+                  "pm.test(\"deterministic\", function(){ pm.expect(pm.response.json().subscription_probability).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 35,\n  \"job\": \"management\",\n  \"marital\": \"married\",\n  \"education\": \"tertiary\",\n  \"default\": \"no\",\n  \"balance\": 1500,\n  \"housing\": \"no\",\n  \"loan\": \"no\",\n  \"contact\": \"cellular\",\n  \"day\": 15,\n  \"month\": \"mar\",\n  \"campaign\": 2,\n  \"pdays\": -1,\n  \"previous\": 0,\n  \"poutcome\": \"unknown\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

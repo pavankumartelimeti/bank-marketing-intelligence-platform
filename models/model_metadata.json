@@ -1,0 +1,132 @@
+{
+  "model_name": "Random Forest",
+  "selection_rule": "highest 5-fold CV ROC-AUC on the training set",
+  "best_params": {
+    "class_weight": null,
+    "max_depth": 14,
+    "min_samples_leaf": 5
+  },
+  "decision_threshold": 0.19,
+  "threshold_rule": "maximises F1 on out-of-fold training predictions",
+  "base_rate_train": 0.11698186241981863,
+  "features": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "categorical_features": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "excluded_features": {
+    "duration": "call length is unknown before the call (data leakage)"
+  },
+  "random_state": 42,
+  "trained_at_utc": "2026-12-01T06:27:15+00:00",
+  "versions": {
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "python": "3.13.13"
+  },
+  "cv_summary": {
+    "Logistic Regression": {
+      "best_params": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "cv_roc_auc": 0.7667777158905762,
+      "cv_roc_auc_std": 0.0036140131252894747,
+      "cv_average_precision": 0.4026512029247745,
+      "cv_f1_at_0.5": 0.370427352836732,
+      "cv_precision_at_0.5": 0.262047487001353,
+      "cv_recall_at_0.5": 0.6320033716552091,
+      "tuned_threshold": 0.65,
+      "oof_f1_at_tuned_threshold": 0.4383065975153781,
+      "n_param_combinations": 8,
+      "fit_seconds": 21.8
+    },
+    "Decision Tree": {
+      "best_params": {
+        "class_weight": "balanced",
+        "max_depth": 10,
+        "min_samples_leaf": 50
+      },
+      "cv_roc_auc": 0.7729670159401365,
+      "cv_roc_auc_std": 0.003922719033794401,
+      "cv_average_precision": 0.4017818823052147,
+      "cv_f1_at_0.5": 0.4100058731845473,
+      "cv_precision_at_0.5": 0.31152091734144244,
+      "cv_recall_at_0.5": 0.6041073905677388,
+      "tuned_threshold": 0.73,
+      "oof_f1_at_tuned_threshold": 0.4714006214754287,
+      "n_param_combinations": 24,
+      "fit_seconds": 52.6
+    },
+    "Random Forest": {
+      "best_params": {
+        "class_weight": null,
+        "max_depth": 14,
+        "min_samples_leaf": 5
+      },
+      "cv_roc_auc": 0.7951148642278048,
+      "cv_roc_auc_std": 0.00467518206974792,
+      "cv_average_precision": 0.4446160139713292,
+      "cv_f1_at_0.5": 0.28199337226827714,
+      "cv_precision_at_0.5": 0.6873082864700374,
+      "cv_recall_at_0.5": 0.17750034191039993,
+      "tuned_threshold": 0.19,
+      "oof_f1_at_tuned_threshold": 0.48059384941675504,
+      "n_param_combinations": 8,
+      "fit_seconds": 68.2
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.8033957810781793,
+    "average_precision": 0.4466536645574099,
+    "at_tuned_threshold": {
+      "threshold": 0.19,
+      "accuracy": 0.8674112573261086,
+      "precision": 0.4458109146810146,
+      "recall": 0.5482041587901701,
+      "f1": 0.4917337855023315,
+      "confusion_matrix": {
+        "tn": 7264,
+        "fp": 721,
+        "fn": 478,
+        "tp": 580
+      }
+    },
+    "at_default_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.8947252018135574,
+      "precision": 0.6992481203007519,
+      "recall": 0.17580340264650285,
+      "f1": 0.2809667673716012,
+      "confusion_matrix": {
+        "tn": 7905,
+        "fp": 80,
+        "fn": 872,
+        "tp": 186
+      }
+    }
+  }
+}

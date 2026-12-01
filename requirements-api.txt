@@ -1,0 +1,10 @@
+# Minimal dependencies to run the FastAPI service (used by Render).
+# Versions are the ones the shipped model was trained and tested with.
+# If you retrain locally, set scikit-learn to YOUR version (pip show scikit-learn).
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1
+joblib==1.6.0

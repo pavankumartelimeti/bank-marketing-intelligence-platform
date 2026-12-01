@@ -1,0 +1,59 @@
+=== Logistic Regression | at_default_0.5 (threshold=0.5) | test ROC-AUC=0.7724
+              precision    recall  f1-score   support
+
+          no       0.94      0.76      0.84      7985
+         yes       0.27      0.65      0.38      1058
+
+    accuracy                           0.75      9043
+   macro avg       0.60      0.71      0.61      9043
+weighted avg       0.86      0.75      0.79      9043
+
+=== Logistic Regression | at_tuned_threshold (threshold=0.65) | test ROC-AUC=0.7724
+              precision    recall  f1-score   support
+
+          no       0.93      0.93      0.93      7985
+         yes       0.46      0.44      0.45      1058
+
+    accuracy                           0.88      9043
+   macro avg       0.70      0.69      0.69      9043
+weighted avg       0.87      0.88      0.87      9043
+
+=== Decision Tree | at_default_0.5 (threshold=0.5) | test ROC-AUC=0.7780
+              precision    recall  f1-score   support
+
+          no       0.94      0.84      0.89      7985
+         yes       0.33      0.59      0.42      1058
+
+    accuracy                           0.81      9043
+   macro avg       0.63      0.72      0.66      9043
+weighted avg       0.87      0.81      0.83      9043
+
+=== Decision Tree | at_tuned_threshold (threshold=0.73) | test ROC-AUC=0.7780
+              precision    recall  f1-score   support
+
+          no       0.93      0.92      0.93      7985
+         yes       0.47      0.50      0.49      1058
+
+    accuracy                           0.88      9043
+   macro avg       0.70      0.71      0.71      9043
+weighted avg       0.88      0.88      0.88      9043
+
+=== Random Forest | at_default_0.5 (threshold=0.5) | test ROC-AUC=0.8034
+              precision    recall  f1-score   support
+
+          no       0.90      0.99      0.94      7985
+         yes       0.70      0.18      0.28      1058
+
+    accuracy                           0.89      9043
+   macro avg       0.80      0.58      0.61      9043
+weighted avg       0.88      0.89      0.87      9043
+
+=== Random Forest | at_tuned_threshold (threshold=0.19) | test ROC-AUC=0.8034
+              precision    recall  f1-score   support
+
+          no       0.94      0.91      0.92      7985
+         yes       0.45      0.55      0.49      1058
+
+    accuracy                           0.87      9043
+   macro avg       0.69      0.73      0.71      9043
+weighted avg       0.88      0.87      0.87      9043

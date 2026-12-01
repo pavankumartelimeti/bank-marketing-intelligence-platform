@@ -1,0 +1,66 @@
+{
+  "rows_raw": 45211,
+  "columns_raw": 17,
+  "null_counts": {
+    "age": 0,
+    "job": 0,
+    "marital": 0,
+    "education": 0,
+    "default": 0,
+    "balance": 0,
+    "housing": 0,
+    "loan": 0,
+    "contact": 0,
+    "day": 0,
+    "month": 0,
+    "duration": 0,
+    "campaign": 0,
+    "pdays": 0,
+    "previous": 0,
+    "poutcome": 0,
+    "y": 0
+  },
+  "total_nulls": 0,
+  "unknown_counts": {
+    "job": 288,
+    "education": 1857,
+    "contact": 13020,
+    "poutcome": 36959
+  },
+  "unknown_pct": {
+    "job": 0.64,
+    "education": 4.11,
+    "contact": 28.8,
+    "poutcome": 81.75
+  },
+  "duplicate_rows": 0,
+  "outliers_iqr": {
+    "age": {
+      "count": 487,
+      "pct": 1.08
+    },
+    "balance": {
+      "count": 4729,
+      "pct": 10.46
+    },
+    "campaign": {
+      "count": 3064,
+      "pct": 6.78
+    },
+    "previous": {
+      "count": 8257,
+      "pct": 18.26
+    },
+    "duration": {
+      "count": 3235,
+      "pct": 7.16
+    }
+  },
+  "rows_clean": 45211,
+  "subscription_rate_pct": 11.7,
+  "class_counts": {
+    "no": 39922,
+    "yes": 5289
+  },
+  "pdays_minus1_equals_previous0": true
+}
